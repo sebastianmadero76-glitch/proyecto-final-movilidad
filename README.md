@@ -1,5 +1,7 @@
 # A dónde vamos · Valle de México
 
+**[Abrir el mapa interactivo](https://sebastianmadero76-glitch.github.io/proyecto-final-movilidad/)** · [Ver el código](https://github.com/sebastianmadero76-glitch/proyecto-final-movilidad)
+
 Mapa interactivo y narrativa de datos sobre los viajes declarados en la **Encuesta Origen Destino en Hogares de la ZMVM 2017 (INEGI)**.
 
 La pregunta central es: **¿a qué hora duran más los viajes y cómo cambia lo observado entre conexiones y transportes?** El sitio permite elegir tipo de día, hora de salida, medio de transporte y origen-destino; compara las conexiones con más registros y las de mayor duración típica.
@@ -22,7 +24,7 @@ python3 -m http.server 8792 --bind 127.0.0.1
 
 Visita `http://127.0.0.1:8792/docs/`. Se necesita internet para la cartografía y para calcular alternativas viales que no estén incluidas. No abras `index.html` mediante `file://`: los navegadores bloquean la carga local de datos.
 
-La descarga de viajes se entrega como CSV comprimido (.csv.gz); al descomprimirlo se obtiene el CSV de análisis. La carpeta `docs/` incluye datos comprimidos y una copia de las bibliotecas necesarias. Usa descompresión nativa cuando está disponible y fflate como respaldo. Los enlaces y recursos son relativos para funcionar también bajo el nombre de un repositorio de GitHub Pages. La descarga de los 156,464 viajes derivados se ofrece como **CSV comprimido (`.csv.gz`)**; descomprímelo antes de abrirlo en una hoja de cálculo. La descarga de las conexiones de la selección sigue generando un CSV normal desde la página.
+La carpeta `docs/` incluye datos comprimidos y una copia de las bibliotecas necesarias. Usa descompresión nativa cuando está disponible y fflate como respaldo. Los enlaces y recursos son relativos para funcionar también bajo el nombre de un repositorio de GitHub Pages. La descarga de los 156,464 viajes derivados se ofrece como **CSV comprimido (`.csv.gz`)**; descomprímelo antes de abrirlo en una hoja de cálculo. La descarga de las conexiones de la selección sigue generando un CSV normal desde la página.
 
 ## Qué significan las rutas
 
@@ -53,6 +55,8 @@ python3 publicar_github.py --verificar
 El constructor copia sólo los recursos públicos previstos, incorpora alternativas viales de la caché y verifica los enlaces locales, archivos comprimidos, las 156,464 filas del CSV y huellas SHA-256. Si `docs/` ya existe y fue generada por el script, la conserva como respaldo antes de reemplazarla. No publica respaldos ni archivos personales. La recuperación local descomprime tanto los JSON como el CSV y conserva los archivos que ya existan.
 
 ## Verificación
+
+Revisión del 30 de noviembre de 2026: 23 pruebas de Python y 20 comprobaciones de publicación aprobadas, además de regresiones de rutas, 192 combinaciones de día/hora/transporte y pruebas de foco y actualización asíncrona. Los conteos se conciliaron con los datos derivados; no se aplican factores de expansión.
 
 ```sh
 python3 -m unittest -v pruebas_inegi pruebas_trazados_estaciones pruebas_servidor

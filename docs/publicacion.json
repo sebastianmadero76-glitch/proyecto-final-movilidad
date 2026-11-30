@@ -1,0 +1,36 @@
+{
+  "generator": "publicar_github.py",
+  "records": 156464,
+  "counts": {
+    "weekday": 99096,
+    "saturday": 57368
+  },
+  "sha256": {
+    ".generado_por_publicar_github": "80a62b1ff4ad3f30bb9d2885a5ca044b7eccdc5d8593f57728af6aaa098e4524",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ATRIBUCIONES.md": "ff246f4d7e75c081cf5490839ff39653895922422cd619961ed19b6e4a42937e",
+    "app.js": "890df19fea65dc2724e86464b6cc9346e68bf2476ad26a31e96a69b5ba007e41",
+    "data/agregados_inegi.json.gz": "f2541293a87b97885e0fa6585cac538bb1c77e12206c9c53fc356cf4dbb8e7c6",
+    "data/auditoria_inegi.json": "3d4b67c39ccb4e42e4e340bf6160ada549807e17919afbb27620f977865f0cc0",
+    "data/distritos.geojson": "bd2ad04ecece726c531d7eaf80bb3345b6a9de48b164711efc514dacfc64c6a5",
+    "data/fuentes_inegi.json": "bf62e879b7373383c11654514057f59f71a5efecf403398d01127b50f5881a7c",
+    "data/rutas_estaciones.json.gz": "bb7f757cb84691e319f8d2b951a30e0faf7610168fc06c764d3d3f2980136374",
+    "data/trazados_estimados.json.gz": "d6e95cc218ba8e4a9fb010643cda80791400be605bcad9829c4599ee28148a18",
+    "data/viajes_inegi.csv.gz": "6cf04cd4aca4b12c590c6a77f14336befdd67b7f46b1a04fa1b59269dfbdcbb4",
+    "estilos.css": "0449e25b1b4550b47f7a9bfd126af940fc77090f272e16f73e8f76a814f09d71",
+    "estilos_inegi.css": "24cd1dde419127c1e17817ae102cbc642ab18349ff93af4f918d5e702618476f",
+    "index.html": "e8f260630667c04efe08caf2ab04f75b8791f5849fd9bcf50cf150a65897ee29",
+    "vendor/FFLATE-LICENSE.txt": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243",
+    "vendor/Leaflet-LICENSE.txt": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb",
+    "vendor/MapLibre-LICENSE.txt": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+    "vendor/MapLibre-Leaflet-LICENSE.txt": "eaa721ba158cbeff47ad53b1035dfc26ff744df66662c93ff715c9885197ebf3",
+    "vendor/fflate.min.js": "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf",
+    "vendor/leaflet-maplibre-gl.js": "1c33367962e7755c1a16d1f85658fdc96b5baa36f81adfca9493174cd1b526ce",
+    "vendor/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+    "vendor/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+    "vendor/leaflet.js.map": "600a10dc5cd110de0699510d322afcbe01c7ca90b4c5f48adc20314c70aac753",
+    "vendor/maplibre-gl.css": "792ac997dcf6ae6f643eb4e2dee4630c85e7056526bd8fb85ffe83c67d6c41b4",
+    "vendor/maplibre-gl.js": "b5a34e6930ff937dbbb9eec8892cffb80ba473cce88ae5ca8c4654432f5f0ebc"
+  },
+  "bytes": 9711548
+}

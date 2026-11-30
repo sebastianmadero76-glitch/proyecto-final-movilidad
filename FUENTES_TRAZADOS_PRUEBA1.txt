@@ -1,0 +1,67 @@
+TRAZADOS DE REFERENCIA — Prueba1 — consulta 26 noviembre 2026
+
+1. FUENTE DE LOS EXTREMOS REPORTADOS
+INEGI, EOD en Hogares de la ZMVM 2017, TTRANSPORTE:
+p5_17_1c = código de estación en que subió; p5_17_2c = estación que abandonó.
+Los códigos se interpretan con catálogo compuesto (tras, est). Un código 014
+no es global: se distingue, por ejemplo, 05014 de 11014. 999 no especificado.
+Las columnas reportan extremos de una etapa, no coordenadas GPS ni recorrido
+calle por calle ni necesariamente todos los transbordos internos de un sistema.
+
+2. CARTOGRAFÍA PÚBLICA OFICIAL
+Atlas de Riesgos CDMX / SGIRPC, Movilidad Integrada:
+https://serviciosatlas.sgirpc.cdmx.gob.mx/arcgis/rest/services/AtlasCapasPublicas/Movilidad_Integrada_CDMX/MapServer
+Capas 0 Metro estaciones; 1 Metro líneas; 2 Metrobús estaciones; 3 Metrobús líneas.
+Consulta: where=1=1, outFields=*, returnGeometry=true, outSR=4326, f=geojson.
+Respuestas originales completas en fuente/trazados/, sin Z/M en el cálculo.
+El campo cve_eod17 vincula directamente la cartografía con el catálogo INEGI.
+No se emparejaron estaciones sólo por nombres aproximados.
+195 claves Metro y 195 claves Metrobús (214 referencias por variantes).
+Los trazados no certifican la operación de 2017 ni cierres/servicio actual.
+El conjunto no cubre el Mexibús del Estado de México. El filtro INEGI 11
+combina Metrobús/Mexibús: no renombrar todos sus registros como Metrobús.
+Página oficial del servicio, verificada, y descargas conservadas localmente.
+No se encontró licencia explícita en el campo Copyright Text del servicio.
+
+3. ALGORITMO OFFLINE
+Metro: orden espacial de estaciones a lo largo de las líneas publicadas.
+Metrobús: piezas de trazados publicadas; extremos de la misma línea a menos
+ de 4 m y estaciones a menos de 180 m enlazan la red de referencia.
+Intercambios homónimos entre líneas a menos de 600 m, penalización de 1800 m.
+Menor longitud con esa penalización. CRS métrico EPSG:32614. Simplificación 3 m.
+Los intercambios son conexiones topológicas; NO se dibujan pasillos inventados.
+Las trazas resultantes son alternativas de referencia entre extremos reportados,
+NO recorridos exactos observados ni predicciones de itinerario de cada persona.
+No usan frecuencias, horarios, tráfico ni duración del motor para sustituir
+las duraciones de la encuesta. Un par frecuente representa sólo sus n registros;
+no atribuir ese par a todos los viajes del distrito, hora o transporte.
+
+4. ALTERNATIVAS DISTRITALES ESTIMADAS
+Cuando faltan estaciones reportadas y hay referencia distrital, se puede
+calcular un tramo Metro entre las estaciones más cercanas a los puntos de
+referencia de ambos distritos, sólo si ambas están a menos de 3 km.
+Se rotula ESTIMADO. Esas estaciones no se presentan como reportadas.
+Se omiten accesos, pasillos y alternativa cuando ambas referencias dan la
+misma estación. Los puntos interiores de distrito no son domicilios reales.
+
+5. CALLES: OSRM / OPENSTREETMAP
+https://project-osrm.org/docs/v5.24.0/api/#route-service
+https://www.openstreetmap.org/copyright
+Endpoint público probado: router.project-osrm.org, route/v1/driving,
+overview=full, geometries=geojson, steps=true, respuesta HTTP200 y CORS*.
+La consulta de prueba unió dos puntos públicos de referencia y devolvió
+155 coordenadas y 6562.5 m. No transmitió identificadores de personas.
+El perfil es automóvil. Un camino vial calculado NO certifica una ruta
+comercial de microbús, combi o Mexibús ni sus paradas, permisos o frecuencias.
+Rotular 'posible recorrido por calles' o 'recorrido estimado', nunca 'ruta real'
+sin evidencia específica del servicio. Cachear consultas y no usar sus tiempos
+como duración observada. Si falla el motor, no reemplazarlo con rectas falsas.
+
+6. REPRODUCCIÓN Y VALIDACIÓN
+preparar_trazados_estaciones.py requiere NetworkX, Shapely y Pyproj, ya presentes
+en el entorno del Prototipo. No se instaló software nuevo.
+rutas_estaciones.json: 15,671 pares de estaciones disponibles en datos fuente.
+Copia gzip idéntica tras descompresión. 6 pruebas: estructura completa, claves,
+coordenadas, reversibilidad Metro, ejemplo Pino Suárez–Zócalo por L2 y cercanía
+de extremos a las estaciones. Cobertura y hashes en rutas_prueba1_revision.json.
+Conservar respuestas originales y procedencia antes de publicar externamente.

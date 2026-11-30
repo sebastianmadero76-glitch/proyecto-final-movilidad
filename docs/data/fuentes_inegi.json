@@ -1,0 +1,38 @@
+{
+  "datos": {
+    "institucion": "INEGI",
+    "titulo": "Encuesta Origen Destino en Hogares de la Zona Metropolitana del Valle de México 2017",
+    "programa": "https://www.inegi.org.mx/programas/eod/2017/default.html",
+    "descarga": "https://www.inegi.org.mx/contenidos/programas/eod/2017/datosabiertos/eod_2017_csv.zip",
+    "sha256_zip": "120a43445039f5b9bbc7ff0c7365f8549e0bc1091ef828df7555e00cc4116a3a",
+    "archivos": [
+      "tviaje_eod2017/conjunto_de_datos/tviaje.csv",
+      "ttransporte_eod2017/conjunto_de_datos/ttransporte.csv"
+    ]
+  },
+  "geografia": {
+    "institucion": "Instituto de Ingeniería, UNAM",
+    "archivo_local": "fuente/distritos_eod2017.geojson",
+    "sha256": "c29615b093779275542540a07f015255dc29a8f7003eb7c7240c95c962412ede",
+    "procedencia": {
+      "fuente": "GIITRAL, Instituto de Ingeniería, UNAM",
+      "pagina": "http://giitral.iingen.unam.mx/Estudios/EOD-Hogares-01.html#distritos",
+      "url_original": "http://giitral.iingen.unam.mx/Estudios/assets/img/mapas/hogares/DistritosEODHogaresZMVM2017.zip",
+      "sha256_original": "5028a33af85f0d4aa21497e83c69aa84a0ff16ddd8d35f6a9e633f497787364c",
+      "crs_original": "EPSG:32614",
+      "crs_salida": "EPSG:4326",
+      "simplificacion_metros": 20,
+      "metodo_punto": "Punto interior calculado con representative_point sobre el polígono original; no sitio de entrevista ni coordenada personal.",
+      "distritos": 194,
+      "coincidencia_catalogo_inegi": "194 de 194 códigos geográficos válidos; se excluyen 888 y 999 del mapa.",
+      "bounds": [
+        -99.6498896,
+        18.9353399,
+        -98.5968667,
+        20.0682619
+      ],
+      "licencia": "No se observó una licencia específica en la página. Conservar atribución a GIITRAL-IINGEN-UNAM y revisar condiciones antes de publicación externa."
+    }
+  },
+  "nota": "Los registros provienen de la encuesta de 2017. No son una simulación ni seguimiento de personas en tiempo real. La cartografía de fondo puede ser actual."
+}

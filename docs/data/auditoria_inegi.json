@@ -1,0 +1,84 @@
+{
+  "fuente_url": "https://www.inegi.org.mx/contenidos/programas/eod/2017/datosabiertos/eod_2017_csv.zip",
+  "sha256_zip": "120a43445039f5b9bbc7ff0c7365f8549e0bc1091ef828df7555e00cc4116a3a",
+  "filas_tviaje": 531594,
+  "filas_ttransporte": 890748,
+  "conteos_fuente_por_dia": {
+    "1": 329580,
+    "2": 202014
+  },
+  "viajes_expandidos_fuente_por_dia": {
+    "1": 34565491,
+    "2": 21364907
+  },
+  "seleccion_tres_por_dia": {
+    "1": 129012,
+    "2": 74807
+  },
+  "elegibles_por_dia": {
+    "1": 99096,
+    "2": 57368
+  },
+  "elegibles_antes_excluir_intradistritales_por_dia": {
+    "1": 114763,
+    "2": 66035
+  },
+  "exclusiones_por_dia": {
+    "1": {
+      "mismo_distrito_sin_direccion_fina": 15667,
+      "origen_o_destino_no_mapeable": 14157,
+      "salida_no_especificada": 92
+    },
+    "2": {
+      "mismo_distrito_sin_direccion_fina": 8667,
+      "origen_o_destino_no_mapeable": 8715,
+      "salida_no_especificada": 57
+    }
+  },
+  "calidad_duracion_por_dia": {
+    "1": {
+      "valida": 99056,
+      "medianoche_asumida": 36,
+      "duracion_fuera_1_480": 4
+    },
+    "2": {
+      "valida": 57342,
+      "duracion_fuera_1_480": 1,
+      "medianoche_asumida": 25
+    }
+  },
+  "marginales_transportes_fuente": {
+    "1": {
+      "11": 10299,
+      "05": 42116,
+      "02": 111334
+    },
+    "2": {
+      "11": 5719,
+      "05": 25279,
+      "02": 64605
+    }
+  },
+  "etapas_con_par_estaciones_distintas_por_medio": {
+    "05": 56869,
+    "11": 12548
+  },
+  "viajes_con_discrepancia_medios_vs_etapas": 1,
+  "sha256_geografia": "c29615b093779275542540a07f015255dc29a8f7003eb7c7240c95c962412ede",
+  "generado_utc": "2026-11-26T13:46:05.344900+00:00",
+  "politica": {
+    "muestra_minima_mapa": 5,
+    "muestra_minima_duracion": 20,
+    "duracion_maxima_min": 480,
+    "viaje_largo_desde_min": 90,
+    "duracion": "Diferencia entre llegada y salida; si llegada es anterior se asume cruce de medianoche. Duraciones fuera de 1–480 min no entran en los indicadores de tiempo, pero conservan sus conteos cuando origen, destino y salida son válidos.",
+    "mediana_muestra": "Mediana ordinaria de las duraciones válidas, sin factores de expansión. Si hay un número par de observaciones se promedian los dos valores centrales.",
+    "conteos": "Conteos de viajes encuestados sin expansión poblacional: cada ID_VIA se cuenta una vez en todos. Los filtros de medio se solapan y no deben sumarse. El campo factor se conserva únicamente para trazabilidad.",
+    "alcance_muestra": "Las frecuencias describen la muestra analizada. No representan afluencia, ocupación, pasajeros ni flujos poblacionales.",
+    "station_pairs": "Hasta tres pares de estaciones declarados con mayor número de viajes distintos por grupo. N cuenta ID_VIA únicos; un viaje puede contener varios pares, por lo que no se suman. Cada par sólo describe esa etapa y no la ruta completa de todos los viajes del grupo.",
+    "geografia": "Origen y destino distritales; puntos interiores de polígonos como referencias. Se excluyen los viajes con el mismo distrito de origen y destino porque TVIAJE no publica dirección ni coordenadas intradistritales. Los nombres de estaciones en TTRANSPORTE permiten investigar tramos específicos por separado; no reconstruyen la dirección final. Las conexiones dibujadas no son trayectorias GPS.",
+    "horas": "Suma de minutos reportados/60 de los registros con duración válida; sin factor de expansión. No equivale a tiempo perdido ni recuperable.",
+    "etapas": "Número de registros asociados en TTRANSPORTE, incluyendo caminar; no equivale al número de transbordos de línea.",
+    "gasto": "No integrado en la primera versión; requiere validar cobertura, unidades y códigos de no respuesta por etapa."
+  }
+}
